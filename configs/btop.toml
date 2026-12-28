@@ -33,11 +33,11 @@ version_cmd = "\"$BIN\" --version"
 tests = '''
 
 version="$("$BIN" --version)"
-echo "$version" | grep -q '^btop version: ' || fail "btop --version: $version"
+grep -q '^btop version: ' <<<"$version" || fail "btop --version: $version"
 pass "$version"
 
 out="$("$BIN" --help 2>&1)"
-echo "$out" | grep -q -i 'usage' || fail "btop --help: $out"
+grep -q -i 'usage' <<<"$out" || fail "btop --help: $out"
 pass "usage"
 
 [ -f "$DIST/share/btop/themes/dracula.theme" ] || fail "no themes"

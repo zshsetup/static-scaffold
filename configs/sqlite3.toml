@@ -39,7 +39,7 @@ version_cmd = "\"$BIN\" --version"
 tests = '''
 
 version="$("$BIN" --version)"
-echo "$version" | grep -q '^3\.' || fail "sqlite3 --version: $version"
+grep -q '^3\.' <<<"$version" || fail "sqlite3 --version: $version"
 pass "$version"
 
 out="$(printf 'create table t (a, b);\ninsert into t values (6, 7);\nselect a * b from t;\n' | "$BIN" "$TMP/test.db")"
